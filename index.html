@@ -48,10 +48,48 @@ footer{gap:30px}
 .actions{flex-direction:column}
 .actions button{padding:10px}
 }
+
+/* Reference-inspired storefront layout */
+.store-layout{max-width:1440px;margin:18px auto 0;padding:0 3%;display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px}
+.sidecats{background:#fff;border:1px solid var(--line);border-radius:7px;align-self:start;overflow:hidden}
+.sidecats h3{margin:0;padding:15px 17px;background:var(--blue);color:#fff;font-size:14px}
+.sidecats button{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:#fff;border:0;border-bottom:1px solid #f0f2f5;padding:13px 16px;color:#263247;font-size:13px;cursor:pointer}
+.sidecats button:hover,.sidecats button.active{background:#eef4ff;color:var(--blue)}
+.store-main{min-width:0}
+.store-main .hero{width:100%;max-width:none;margin:0;min-height:292px;border-radius:8px;padding:38px 4%;background:linear-gradient(105deg,#eaf1ff,#dce8ff 58%,#cbdcff);color:#101828}
+.store-main .hero small,.store-main .hero .eyebrow{color:#1769e0}
+.store-main .hero h1{font-size:clamp(32px,4vw,48px);max-width:550px}
+.store-main .hero p{color:#53627a;max-width:510px}
+.store-main .hero a{background:var(--blue);color:#fff;border-radius:4px}
+.hero-art{position:absolute;right:4%;top:12%;width:37%;height:76%;display:flex;align-items:center;justify-content:center;gap:8px}
+.hero-art img{width:31%;height:82%;object-fit:contain;filter:drop-shadow(0 10px 12px #20375a20)}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);background:white;border:1px solid var(--line);border-radius:7px;margin:14px 0 24px;padding:13px 5px}
+.benefit{text-align:center;padding:5px 8px;border-right:1px solid var(--line);font-size:12px;color:#344054}
+.benefit:last-child{border:0}.benefit b{display:block;margin-bottom:4px;color:#1769e0}
+.category-heading{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
+.category-heading h2{font-size:19px;margin:0}
+.category-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.category-tile{background:#fff;border:1px solid var(--line);border-radius:7px;padding:10px 7px;text-align:center;cursor:pointer;min-width:0}
+.category-tile img{width:100%;height:82px;object-fit:contain}
+.category-tile span{display:block;font-size:12px;margin-top:7px;color:#344054}
+.store-main main{padding:0;margin:25px 0 45px;max-width:none}
+.store-main .heading h2{font-size:20px}
+.store-main .categories{display:none}
+.store-main .toolbar{margin:0 0 12px}
+.store-main .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.store-main .photo{height:150px}
+.store-main .body{padding:10px}
+.store-main .actions{flex-direction:column}
+.store-main .actions button{padding:9px}
+@media(max-width:850px){.store-layout{grid-template-columns:185px minmax(0,1fr);gap:12px}.store-main .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-art{opacity:.55;right:0;width:34%}}
+@media(max-width:620px){.store-layout{display:block;padding:0 3%;margin-top:12px}.sidecats{margin-bottom:12px}.sidecats h3{padding:11px 13px}.sidecats .side-list{display:flex;overflow:auto}.sidecats button{width:auto;white-space:nowrap;border-bottom:0;border-right:1px solid #f0f2f5;padding:11px 13px}.store-main .hero{min-height:260px;padding:28px 20px}.store-main .hero h1{font-size:32px;max-width:90%}.store-main .hero p{max-width:88%;font-size:13px}.hero-art{display:none}.benefits{grid-template-columns:1fr;margin:10px 0 18px}.benefit{border-right:0;border-bottom:1px solid var(--line);padding:9px}.category-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.category-tile img{height:65px}.store-main .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.store-main .photo{height:135px}.store-main .actions{gap:5px}.store-main .actions button{font-size:10px}}
 </style></head><body>
 <div class="topbar"><span>Welcome to BEZADIGITALS</span><span>Discover products • Explore great finds • Enquire directly</span></div><header><a class="brand" href="#home"><img src="assets/bezadigitals-wordmark.svg" alt="BEZADIGITALS"></a><form class="search" id="searchForm"><input id="search" placeholder="Search products, accessories and more"><button>SEARCH</button></form><nav><a href="#home">Home</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
-<section class="hero" id="home"><small>THE BEZADIGITALS COLLECTION</small><h1>Discover products you will love.</h1><p>Shop our growing collection of accessories, electronics, fashion, beauty products and everyday essentials. Find what you need and enquire directly on WhatsApp.</p><a href="#products">EXPLORE PRODUCTS →</a></section>
-<main id="products"><div class="heading"><div><div class="eyebrow">OUR COLLECTION</div><h2>Shop all products</h2></div><p id="count">Loading products…</p></div><div class="toolbar"><select id="sort"><option value="new">Recently added</option><option value="az">Name: A to Z</option><option value="price">Price: low to high</option></select></div><div class="categories" id="categories"></div><div class="grid" id="grid"><div class="empty">Loading catalogue…</div></div></main>
+<div class="store-layout"><aside class="sidecats"><h3>☰ &nbsp; Browse Categories</h3><div class="side-list" id="sidebarCats"></div></aside><div class="store-main">
+<section class="hero" id="home"><small>WELCOME TO BEZADIGITALS</small><h1>Discover. Explore. Enjoy.</h1><p>Find useful products, accessories and everyday essentials in one place. Browse our collection and enquire directly.</p><a href="#products">EXPLORE PRODUCTS</a><div class="hero-art" id="heroArt"></div></section>
+<div class="benefits"><div class="benefit"><b>Direct Enquiries</b>Chat with us on WhatsApp</div><div class="benefit"><b>Curated Catalogue</b>Explore our product collection</div><div class="benefit"><b>Personal Support</b>We're here to help</div></div>
+<div class="category-heading"><h2>Shop by Category</h2><a href="#products" style="font-size:12px;color:#1769e0;text-decoration:none">View all →</a></div><div class="category-tiles" id="categoryTiles"></div>
+<main id="products"><div class="heading"><div><div class="eyebrow">OUR COLLECTION</div><h2>Shop all products</h2></div><p id="count">Loading products…</p></div><div class="toolbar"><select id="sort"><option value="new">Recently added</option><option value="az">Name: A to Z</option><option value="price">Price: low to high</option></select></div><div class="categories" id="categories"></div><div class="grid" id="grid"><div class="empty">Loading catalogue…</div></div></main></div></div>
 <section id="about"><div class="eyebrow">ABOUT BEZADIGITALS</div><h2>Your everyday product discovery destination.</h2><p>BEZADIGITALS brings different products and accessories together in one easy-to-browse catalogue. Explore what is available and contact us with your enquiry.</p></section>
 <footer id="contact"><div><img src="assets/bezadigitals-wordmark.svg" alt="BEZADIGITALS"><p>Discover • Explore • Connect</p></div><div>Questions about a product?<br>Enquire through WhatsApp.</div><div>© <span id="year"></span> BEZADIGITALS</div></footer>
 <div class="modal" id="detail"><div class="panel"><div class="panelhead"><h2 id="detailName"></h2><button class="close" id="close">✕</button></div><div id="detailBody"></div></div></div>
@@ -63,7 +101,16 @@ const WHATSAPP="2349125803383", DEFAULT_CATS=["Accessories","Electronics","Fashi
 let products=[],category="All";
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function wa(p){const msg="Hello BEZADIGITALS, I am interested in "+p.name+(p.price?" — ₦"+Number(p.price).toLocaleString("en-NG"):"")+". Please share more details.";window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank")}
-function draw(){const cats=["All",...DEFAULT_CATS,...new Set(products.map(p=>p.category).filter(c=>c&&!DEFAULT_CATS.includes(c)))];$("categories").innerHTML=cats.map(c=>'<button class="chip '+(c===category?"active":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");let q=$("search").value.toLowerCase(),list=products.filter(p=>(category==="All"||p.category===category)&&((p.name+" "+p.category+" "+(p.description||"")).toLowerCase().includes(q)));if($("sort").value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));if($("sort").value==="price")list.sort((a,b)=>Number(a.price)-Number(b.price));$("count").textContent=list.length+" product"+(list.length===1?"":"s");$("grid").innerHTML=list.length?list.map(p=>'<article class="card"><div class="photo">'+(p.image_url?'<img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':'')+'</div><div class="body"><div class="tag">'+esc(p.category)+'</div><h3>'+esc(p.name)+'</h3><div class="price">₦'+Number(p.price||0).toLocaleString("en-NG")+'</div><div class="actions"><button data-view="'+p.id+'">View details</button><button class="enquire" data-wa="'+p.id+'">Enquire</button></div></div></article>').join(""):'<div class="empty">No products found. Please check back soon.</div>'}
+function categoryButton(c,cls=""){return '<button class="'+cls+(c===category?" active":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'}
+function draw(){const cats=["All",...DEFAULT_CATS,...new Set(products.map(p=>p.category).filter(c=>c&&!DEFAULT_CATS.includes(c)))];
+$("categories").innerHTML=cats.map(c=>categoryButton(c,"chip")).join("");
+$("sidebarCats").innerHTML=cats.map(c=>categoryButton(c,"")).join("");
+$("categoryTiles").innerHTML=DEFAULT_CATS.map((c)=>{const p=products.find(x=>x.category===c&&x.image_url);return '<div class="category-tile" data-cat="'+esc(c)+'">'+(p?'<img src="'+esc(p.image_url)+'" alt="">':'<div style="height:82px;display:grid;place-items:center;font-size:27px;color:#1769e0">◇</div>')+'<span>'+esc(c)+'</span></div>'}).join("");
+const heroItems=products.filter(p=>p.image_url).slice(0,3);$("heroArt").innerHTML=heroItems.map(p=>'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">').join("");
+let q=$("search").value.toLowerCase(),list=products.filter(p=>(category==="All"||p.category===category)&&((p.name+" "+p.category+" "+(p.description||"")).toLowerCase().includes(q)));
+if($("sort").value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));if($("sort").value==="price")list.sort((a,b)=>Number(a.price)-Number(b.price));
+$("count").textContent=list.length+" product"+(list.length===1?"":"s");
+$("grid").innerHTML=list.length?list.map(p=>'<article class="card"><div class="photo">'+(p.image_url?'<img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':'')+'</div><div class="body"><div class="tag">'+esc(p.category)+'</div><h3>'+esc(p.name)+'</h3><div class="price">₦'+Number(p.price||0).toLocaleString("en-NG")+'</div><div class="actions"><button data-view="'+p.id+'">View details</button><button class="enquire" data-wa="'+p.id+'">Enquire</button></div></div></article>').join(""):'<div class="empty">No products found. Please check back soon.</div>'}
 async function load(){const {data,error}=await db.from("products").select("id,name,description,price,category,image_url,created_at").eq("is_active",true).order("created_at",{ascending:false});if(error){$("grid").innerHTML='<div class="empty">The catalogue could not load right now. Please refresh the page.</div>';$("count").textContent="";console.error(error);return}products=data||[];draw()}
-$("categories").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){category=b.dataset.cat;draw()}});$("grid").addEventListener("click",e=>{const v=e.target.closest("[data-view]"),w=e.target.closest("[data-wa]");if(w){const p=products.find(x=>x.id===w.dataset.wa);if(p)wa(p)}if(v){const p=products.find(x=>x.id===v.dataset.view);if(!p)return;$("detailName").textContent=p.name;$("detailBody").innerHTML=(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':'')+'<p class="tag">'+esc(p.category)+'</p><p>'+esc(p.description||"Contact us for more information.")+'</p><h3>₦'+Number(p.price||0).toLocaleString("en-NG")+'</h3><button class="primary" id="detailWa">Enquire on WhatsApp</button>';$("detail").classList.add("show");$("detailWa").onclick=()=>wa(p)}});$("search").oninput=draw;$("sort").onchange=draw;$("searchForm").onsubmit=e=>{e.preventDefault();$("products").scrollIntoView({behavior:"smooth"})};$("close").onclick=()=>$("detail").classList.remove("show");$("detail").onclick=e=>{if(e.target.id==="detail")$("detail").classList.remove("show")};$("year").textContent=new Date().getFullYear();load();
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){category=b.dataset.cat;draw();if(b.closest(".sidecats"))$("products").scrollIntoView({behavior:"smooth"})}});$("grid").addEventListener("click",e=>{const v=e.target.closest("[data-view]"),w=e.target.closest("[data-wa]");if(w){const p=products.find(x=>x.id===w.dataset.wa);if(p)wa(p)}if(v){const p=products.find(x=>x.id===v.dataset.view);if(!p)return;$("detailName").textContent=p.name;$("detailBody").innerHTML=(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':'')+'<p class="tag">'+esc(p.category)+'</p><p>'+esc(p.description||"Contact us for more information.")+'</p><h3>₦'+Number(p.price||0).toLocaleString("en-NG")+'</h3><button class="primary" id="detailWa">Enquire on WhatsApp</button>';$("detail").classList.add("show");$("detailWa").onclick=()=>wa(p)}});$("search").oninput=draw;$("sort").onchange=draw;$("searchForm").onsubmit=e=>{e.preventDefault();$("products").scrollIntoView({behavior:"smooth"})};$("close").onclick=()=>$("detail").classList.remove("show");$("detail").onclick=e=>{if(e.target.id==="detail")$("detail").classList.remove("show")};$("year").textContent=new Date().getFullYear();load();
 </script></body></html>
