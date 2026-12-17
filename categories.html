@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore the BEZADIGITALS product catalogue."><title>Categories — BEZADIGITALS</title>
+<style>
+:root{--blue:#1769e0;--ink:#101828;--muted:#667085;--line:#e5eaf1;--bg:#f4f6fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}header{background:#fff;padding:10px 4%;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.brand img{width:68px;height:68px;object-fit:contain}.search{display:flex;flex:1;max-width:650px;border:2px solid var(--blue);height:44px}.search input{flex:1;min-width:0;border:0;padding:0 12px;outline:0}.search button,.primary{background:var(--blue);color:white;border:0;padding:0 20px;font-weight:bold;cursor:pointer}nav{display:flex;gap:20px;font-size:13px;font-weight:bold}nav a{color:var(--ink);text-decoration:none}.hero{margin:20px auto 0;width:92%;max-width:1400px;padding:48px 5%;background:linear-gradient(110deg,#061326,#0c3470 60%,#1769e0);color:white;border-radius:6px}.hero small,.eyebrow{color:#a9cbff;letter-spacing:2px;font-size:11px;font-weight:bold}.hero h1{font-size:clamp(34px,5vw,58px);margin:12px 0;max-width:650px}.hero p{max-width:560px;line-height:1.7;color:#d7e3f6}.hero a{display:inline-block;margin-top:12px;padding:13px 20px;background:white;color:#071326;text-decoration:none;font-size:12px;font-weight:bold}main{max-width:1400px;margin:28px auto;padding:0 4% 55px}.heading{display:flex;justify-content:space-between;align-items:end}.heading h2{margin:8px 0;font-size:25px}.heading p{color:var(--muted);font-size:13px}.categories{display:flex;gap:8px;overflow:auto;padding:12px;background:white;border:1px solid var(--line);margin:18px 0}.chip{white-space:nowrap;padding:10px 15px;background:white;border:1px solid var(--line);cursor:pointer}.chip.active{background:var(--blue);color:white;border-color:var(--blue)}.toolbar{display:flex;gap:10px;margin:15px 0}.toolbar select{padding:11px;border:1px solid var(--line);background:white}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);overflow:hidden}.photo{height:205px;background:#eef2f7}.photo img{width:100%;height:100%;object-fit:cover}.body{padding:13px}.tag{font-size:10px;color:var(--blue);font-weight:bold;text-transform:uppercase}.body h3{font-size:14px;min-height:34px}.price{font-size:17px;font-weight:bold}.actions{display:flex;gap:7px;margin-top:12px}.actions button{flex:1;padding:10px 5px;border:1px solid var(--line);background:white;cursor:pointer;font-size:11px}.actions .enquire{background:var(--blue);color:white;border-color:var(--blue)}.empty{padding:45px;text-align:center;background:white;color:var(--muted);grid-column:1/-1}#about{background:white;padding:42px 5%;line-height:1.7}footer{background:#071326;color:#cbd5e1;padding:30px 5%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer img{width:90px;max-height:65px;object-fit:contain}.modal{display:none;position:fixed;inset:0;background:#0009;z-index:5;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.panel{background:white;width:min(580px,100%);max-height:90vh;overflow:auto;padding:22px}.panelhead{display:flex;justify-content:space-between}.close{border:0;padding:8px;cursor:pointer}.panel img{width:100%;max-height:300px;object-fit:contain;background:#f1f4f8}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){header{flex-wrap:wrap}.brand img{width:52px;height:52px}nav{display:none}.search{order:3;flex-basis:100%}.hero{padding:35px 22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo{height:145px}.body{padding:9px}.body h3{font-size:12px}.price{font-size:15px}.heading{display:block}}@media(max-width:370px){.grid{grid-template-columns:1fr}.photo{height:210px}}
+
+/* Marketplace-style refinement */
+body{background:#f5f7fb}
+.topbar{background:#071326;color:#eaf1ff;padding:8px 4%;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:10px 4%;box-shadow:0 2px 10px #1018280b}
+.brand img{width:82px;height:68px}
+.search{border-radius:5px;overflow:hidden}
+.search button{letter-spacing:.4px}
+nav a:hover{color:var(--blue)}
+.hero{position:relative;overflow:hidden;margin-top:18px;background:linear-gradient(110deg,#061326 0%,#0b3678 62%,#1769e0 100%);border-radius:10px;min-height:285px;display:flex;flex-direction:column;justify-content:center}
+.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff35;border-radius:50%;right:8%;top:-65px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08;pointer-events:none}
+.hero h1{max-width:600px;line-height:1.08}
+.hero p{font-size:15px}
+.hero a{border-radius:4px;position:relative;z-index:1}
+main{margin-top:32px}
+.heading h2{font-size:24px}
+.categories{border-radius:8px;box-shadow:0 2px 10px #10182808}
+.chip{border-radius:20px;padding:10px 17px;font-weight:600;font-size:12px}
+.toolbar{justify-content:flex-end}
+.toolbar select{border-radius:5px}
+.grid{gap:16px}
+.card{border-radius:8px;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px #10182814}
+.photo{height:220px;background:#f0f3f8;display:flex;align-items:center;justify-content:center}
+.photo img{object-fit:contain;padding:8px}
+.body h3{line-height:1.4;margin:9px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{color:#101828;font-size:19px}
+.actions button{border-radius:4px;font-weight:700}
+.actions .enquire{background:#1769e0}
+#about{border-radius:8px;margin:0 4% 30px;max-width:1290px}
+footer{gap:30px}
+@media(max-width:650px){
+.topbar{font-size:10px;justify-content:center;text-align:center}
+.brand img{width:62px;height:54px}
+.hero{min-height:260px;margin-top:12px}
+.hero:after{right:-150px;opacity:.6}
+.hero h1{font-size:35px}
+.hero p{font-size:13px}
+.grid{gap:10px}
+.photo{height:155px}
+.card:hover{transform:none}
+.actions{flex-direction:column}
+.actions button{padding:10px}
+}
+
+/* Reference-inspired storefront layout */
+.store-layout{max-width:1440px;margin:18px auto 0;padding:0 3%;display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px}
+.sidecats{background:#fff;border:1px solid var(--line);border-radius:7px;align-self:start;overflow:hidden}
+.sidecats h3{margin:0;padding:15px 17px;background:var(--blue);color:#fff;font-size:14px}
+.sidecats button{width:100%;display:flex;align-items:center;gap:11px;text-align:left;background:#fff;border:0;border-bottom:1px solid #f0f2f5;padding:13px 16px;color:#263247;font-size:13px;cursor:pointer}
+.sidecats button:hover,.sidecats button.active{background:#eef4ff;color:var(--blue)}
+.store-main{min-width:0}
+.store-main .hero{width:100%;max-width:none;margin:0;min-height:292px;border-radius:8px;padding:38px 4%;background:linear-gradient(105deg,#eaf1ff,#dce8ff 58%,#cbdcff);color:#101828}
+.store-main .hero small,.store-main .hero .eyebrow{color:#1769e0}
+.store-main .hero h1{font-size:clamp(32px,4vw,48px);max-width:550px}
+.store-main .hero p{color:#53627a;max-width:510px}
+.store-main .hero a{background:var(--blue);color:#fff;border-radius:4px}
+.hero-art{position:absolute;right:4%;top:12%;width:37%;height:76%;display:flex;align-items:center;justify-content:center;gap:8px}
+.hero-art img{width:31%;height:82%;object-fit:contain;filter:drop-shadow(0 10px 12px #20375a20)}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);background:white;border:1px solid var(--line);border-radius:7px;margin:14px 0 24px;padding:13px 5px}
+.benefit{text-align:center;padding:5px 8px;border-right:1px solid var(--line);font-size:12px;color:#344054}
+.benefit:last-child{border:0}.benefit b{display:block;margin-bottom:4px;color:#1769e0}
+.category-heading{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}
+.category-heading h2{font-size:19px;margin:0}
+.category-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.category-tile{background:#fff;border:1px solid var(--line);border-radius:7px;padding:10px 7px;text-align:center;cursor:pointer;min-width:0}
+.category-tile img{width:100%;height:82px;object-fit:contain}
+.category-tile span{display:block;font-size:12px;margin-top:7px;color:#344054}
+.store-main main{padding:0;margin:25px 0 45px;max-width:none}
+.store-main .heading h2{font-size:20px}
+.store-main .categories{display:none}
+.store-main .toolbar{margin:0 0 12px}
+.store-main .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.store-main .photo{height:150px}
+.store-main .body{padding:10px}
+.store-main .actions{flex-direction:column}
+.store-main .actions button{padding:9px}
+@media(max-width:850px){.store-layout{grid-template-columns:185px minmax(0,1fr);gap:12px}.store-main .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-art{opacity:.55;right:0;width:34%}}
+@media(max-width:620px){.store-layout{display:block;padding:0 3%;margin-top:12px}.sidecats{margin-bottom:12px}.sidecats h3{padding:11px 13px}.sidecats .side-list{display:flex;overflow:auto}.sidecats button{width:auto;white-space:nowrap;border-bottom:0;border-right:1px solid #f0f2f5;padding:11px 13px}.store-main .hero{min-height:260px;padding:28px 20px}.store-main .hero h1{font-size:32px;max-width:90%}.store-main .hero p{max-width:88%;font-size:13px}.hero-art{display:none}.benefits{grid-template-columns:1fr;margin:10px 0 18px}.benefit{border-right:0;border-bottom:1px solid var(--line);padding:9px}.category-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.category-tile img{height:65px}.store-main .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.store-main .photo{height:135px}.store-main .actions{gap:5px}.store-main .actions button{font-size:10px}}
+.hero{background-size:cover!important;background-position:center!important;transition:background-image .2s ease}
+
+#home::before,#home::after{display:none!important;content:none!important}#home>img,#home>video{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;position:static!important}
+
+/* Separate page layout */
+body[data-page=categories] .hero,body[data-page=categories] .benefits,body[data-page=categories] #products,body[data-page=categories] #about,body[data-page=categories] footer{display:none!important}body[data-page=categories] .store-layout{display:block;max-width:1400px}body[data-page=categories] .sidecats{display:none}body[data-page=categories] .category-heading{margin-top:8px}body[data-page=categories] #categoryTiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}body[data-page=categories] .category-tile img{height:140px}
+</style></head><body data-page="categories">
+<div class="topbar"><span>Welcome to BEZADIGITALS</span><span>Discover products • Explore great finds • Enquire directly</span></div><header><a class="brand" href="index.html"><img src="assets/bezadigitals-wordmark.svg" alt="BEZADIGITALS"></a><form class="search" id="searchForm"><input id="search" placeholder="Search products, accessories and more"><button>SEARCH</button></form><nav><a href="index.html">Home</a><a href="products.html">Products</a><a href="categories.html">Categories</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header>
+<div class="store-layout"><aside class="sidecats"><h3>☰ &nbsp; Browse Categories</h3><div class="side-list" id="sidebarCats"></div></aside><div class="store-main">
+<section class="hero" id="home"><small>WELCOME TO BEZADIGITALS</small><h1>Discover. Explore. Enjoy.</h1><p>Find useful products, accessories and everyday essentials in one place. Browse our collection and enquire directly.</p><a href="#products">EXPLORE PRODUCTS</a><div class="hero-art" id="heroArt"></div></section>
+<div class="benefits"><div class="benefit"><b>Direct Enquiries</b>Chat with us on WhatsApp</div><div class="benefit"><b>Curated Catalogue</b>Explore our product collection</div><div class="benefit"><b>Personal Support</b>We're here to help</div></div>
+<div class="category-heading"><h2>Shop by Category</h2><a href="#products" style="font-size:12px;color:#1769e0;text-decoration:none">View all →</a></div><div class="category-tiles" id="categoryTiles"></div>
+<main id="products"><div class="heading"><div><div class="eyebrow">OUR COLLECTION</div><h2>Shop all products</h2></div><p id="count">Loading products…</p></div><div class="toolbar"><select id="sort"><option value="new">Recently added</option><option value="az">Name: A to Z</option><option value="price">Price: low to high</option></select></div><div class="categories" id="categories"></div><div class="grid" id="grid"><div class="empty">Loading catalogue…</div></div></main></div></div>
+<section id="about"><div class="eyebrow">ABOUT BEZADIGITALS</div><h2>Your everyday product discovery destination.</h2><p>BEZADIGITALS brings different products and accessories together in one easy-to-browse catalogue. Explore what is available and contact us with your enquiry.</p></section>
+<footer id="contact"><div><img src="assets/bezadigitals-wordmark.svg" alt="BEZADIGITALS"><p>Discover • Explore • Connect</p></div><div>Questions about a product?<br>Enquire through WhatsApp.</div><div>© <span id="year"></span> BEZADIGITALS</div></footer>
+<div class="modal" id="detail"><div class="panel"><div class="panelhead"><h2 id="detailName"></h2><button class="close" id="close">✕</button></div><div id="detailBody"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SUPABASE_URL="https://voygawbklbnuhgnnvjij.supabase.co";
+const SUPABASE_KEY="sb_publishable_yUhUOmN_xD7hzUvalP4e-Q_1G6-dyJh";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const WHATSAPP="2349125803383", DEFAULT_CATS=["Accessories","Electronics","Fashion","Beauty Products","Miscellaneous"];
+let products=[],category="All";
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function wa(p){const msg="Hello BEZADIGITALS, I am interested in "+p.name+(p.price?" — ₦"+Number(p.price).toLocaleString("en-NG"):"")+". Please share more details.";window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank")}
+function categoryButton(c,cls=""){return '<button class="'+cls+(c===category?" active":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'}
+function draw(){const cats=["All",...DEFAULT_CATS,...new Set(products.map(p=>p.category).filter(c=>c&&!DEFAULT_CATS.includes(c)))];
+$("categories").innerHTML=cats.map(c=>categoryButton(c,"chip")).join("");
+$("sidebarCats").innerHTML=cats.map(c=>categoryButton(c,"")).join("");
+$("categoryTiles").innerHTML=DEFAULT_CATS.map((c)=>{const p=products.find(x=>x.category===c&&x.image_url);return '<div class="category-tile" data-cat="'+esc(c)+'">'+(p?'<img src="'+esc(p.image_url)+'" alt="">':'<div style="height:82px;display:grid;place-items:center;font-size:27px;color:#1769e0">◇</div>')+'<span>'+esc(c)+'</span></div>'}).join("");
+const heroItems=products.filter(p=>p.image_url).slice(0,3);$("heroArt").innerHTML=heroItems.map(p=>'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">').join("");
+let q=$("search").value.toLowerCase(),list=products.filter(p=>(category==="All"||p.category===category)&&((p.name+" "+p.category+" "+(p.description||"")).toLowerCase().includes(q)));
+if($("sort").value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));if($("sort").value==="price")list.sort((a,b)=>Number(a.price)-Number(b.price));
+$("count").textContent=list.length+" product"+(list.length===1?"":"s");
+$("grid").innerHTML=list.length?list.map(p=>'<article class="card"><div class="photo">'+(p.image_url?'<img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':'')+'</div><div class="body"><div class="tag">'+esc(p.category)+'</div><h3>'+esc(p.name)+'</h3><div class="price">₦'+Number(p.price||0).toLocaleString("en-NG")+'</div><div class="actions"><button data-view="'+p.id+'">View details</button><button class="enquire" data-wa="'+p.id+'">Enquire</button></div></div></article>').join(""):'<div class="empty">No products found. Please check back soon.</div>'}
+async function loadHomepageBanner(){
+ const {data,error}=await db.from("site_settings").select("media_url,media_type").eq("setting_key","homepage_banner").maybeSingle();
+ if(error){console.warn("Homepage banner could not load:",error.message);return}
+ if(!data||!data.media_url)return;
+ const hero=$("home");
+ hero.innerHTML="";
+ hero.style.cssText="padding:0;margin:20px auto 0;width:92%;max-width:1400px;background:#fff;border-radius:6px;overflow:hidden";
+ if(data.media_type==="video"){
+  const media=document.createElement("video");
+  media.src=data.media_url;media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;
+  media.style.cssText="display:block;width:100%;height:auto;max-height:none;object-fit:contain";
+  hero.appendChild(media);
+ }else{
+  const media=document.createElement("img");
+  media.src=data.media_url;media.alt="BEZADIGITALS homepage banner";
+  media.style.cssText="display:block;width:100%;height:auto;max-height:none;object-fit:contain";
+  hero.appendChild(media);
+ }
+}
+async function load(){await loadHomepageBanner();const {data,error}=await db.from("products").select("id,name,description,price,category,image_url,created_at,media_type").eq("is_active",true).order("created_at",{ascending:false});if(error){$("grid").innerHTML='<div class="empty">The catalogue could not load right now. Please refresh the page.</div>';$("count").textContent="";console.error(error);return}products=data||[];draw()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){category=b.dataset.cat;draw();if(b.closest(".sidecats"))$("products").scrollIntoView({behavior:"smooth"})}});$("grid").addEventListener("click",e=>{const v=e.target.closest("[data-view]"),w=e.target.closest("[data-wa]");if(w){const p=products.find(x=>x.id===w.dataset.wa);if(p)wa(p)}if(v){const p=products.find(x=>x.id===v.dataset.view);if(!p)return;$("detailName").textContent=p.name;$("detailBody").innerHTML=(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':'')+'<p class="tag">'+esc(p.category)+'</p><p>'+esc(p.description||"Contact us for more information.")+'</p><h3>₦'+Number(p.price||0).toLocaleString("en-NG")+'</h3><button class="primary" id="detailWa">Enquire on WhatsApp</button>';$("detail").classList.add("show");$("detailWa").onclick=()=>wa(p)}});$("search").oninput=draw;$("sort").onchange=draw;$("searchForm").onsubmit=e=>{e.preventDefault();$("products").scrollIntoView({behavior:"smooth"})};$("close").onclick=()=>$("detail").classList.remove("show");$("detail").onclick=e=>{if(e.target.id==="detail")$("detail").classList.remove("show")};$("year").textContent=new Date().getFullYear();load();
+</script></body></html>
