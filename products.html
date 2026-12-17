@@ -104,7 +104,7 @@ const SUPABASE_URL="https://voygawbklbnuhgnnvjij.supabase.co";
 const SUPABASE_KEY="sb_publishable_yUhUOmN_xD7hzUvalP4e-Q_1G6-dyJh";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const WHATSAPP="2349125803383", DEFAULT_CATS=["Accessories","Electronics","Fashion","Beauty Products","Miscellaneous"];
-let products=[],category="All";
+let products=[],category=new URLSearchParams(location.search).get("category")||"All";
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function wa(p){const msg="Hello BEZADIGITALS, I am interested in "+p.name+(p.price?" — ₦"+Number(p.price).toLocaleString("en-NG"):"")+". Please share more details.";window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank")}
 function categoryButton(c,cls=""){return '<button class="'+cls+(c===category?" active":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'}
