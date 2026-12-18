@@ -44,4 +44,18 @@ async function load(){
  $("content").innerHTML='<div class="media">'+media+'</div><section class="info"><span class="tag">'+esc(p.category)+'</span><h1>'+esc(p.name)+'</h1><div class="price">₦'+Number(p.price||0).toLocaleString("en-NG")+'</div><div class="stock '+status.cls+'">'+status.label+'</div><div class="description">'+esc(p.description||"Contact us for more information about this product.")+'</div><a class="enquire" href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message)+'" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a><p class="hint">Have a question? Chat with BEZADIGITALS directly on WhatsApp.</p></section>';
 }
 load();
-</script></body></html>
+</script>
+<script>
+(function(){
+  document.addEventListener('click', function(event) {
+    var target = event.target && event.target.closest ? event.target.closest('a[href*="wa.me"], [data-wa], #detailWa') : null;
+    if (!target || typeof window.gtag !== 'function') return;
+    window.gtag('event', 'click_whatsapp_enquiry', {
+      page_location: window.location.href,
+      link_url: target.href || 'WhatsApp enquiry button',
+      transport_type: 'beacon'
+    });
+  }, true);
+})();
+</script>
+</body></html>
