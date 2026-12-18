@@ -251,6 +251,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(
   }
   function updateSuggestions(){
     const q=input.value.trim().toLocaleLowerCase();
+    const homepageBanner=document.getElementById('home');
+    if(homepageBanner)homepageBanner.style.display=q?'none':'';
     if(!q){close();return}
     if(!ready){load().then(()=>{if(input.value.trim().toLocaleLowerCase()===q)updateSuggestions()});return}
     const matches=items.map(p=>({p,score:scoreProduct(p,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||String(a.p.name||'').localeCompare(String(b.p.name||''))).slice(0,8).map(x=>x.p);
