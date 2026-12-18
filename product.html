@@ -71,9 +71,28 @@ load();
   const panel=document.createElement('div');panel.className='bd-search-suggestions';panel.setAttribute('role','listbox');panel.setAttribute('aria-label','Product suggestions');wrap.appendChild(panel);
   let items=[],ready=false,loading=false;
   function close(){panel.classList.remove('show');panel.innerHTML=''}
+  function scoreProduct(p,q){
+    const name=String(p.name||'').toLocaleLowerCase();
+    const category=String(p.category||'').toLocaleLowerCase();
+    const description=String(p.description||'').toLocaleLowerCase();
+    const words=q.split(/\\s+/).filter(Boolean);
+    let score=0;
+    if(name===q)score+=120;
+    if(name.startsWith(q))score+=90;
+    if(name.includes(q))score+=70;
+    if(category.startsWith(q)||category.includes(q))score+=35;
+    if(description.includes(q))score+=15;
+    for(const word of words){
+      const nameWords=name.split(/[^a-z0-9]+/).filter(Boolean);
+      if(nameWords.some(w=>w.startsWith(word)))score+=25;
+      else if(nameWords.some(w=>w.includes(word)))score+=14;
+      else if(category.split(/[^a-z0-9]+/).some(w=>w.startsWith(word)))score+=10;
+    }
+    return score;
+  }
   function show(list){
     panel.innerHTML='';
-    if(!list.length){panel.innerHTML='<div class="bd-search-empty">No matching products found</div>';panel.classList.add('show');return}
+    if(!list.length){panel.innerHTML='<div class="bd-search-empty">No similar products found yet. Keep typing to refine your search.</div>';panel.classList.add('show');return}
     list.forEach(p=>{
       const b=document.createElement('button');b.type='button';b.className='bd-search-suggestion';b.setAttribute('role','option');
       const name=document.createElement('strong');name.textContent=p.name||'Unnamed product';
@@ -89,19 +108,20 @@ load();
     if(ready||loading)return;loading=true;
     try{
       const client=window.supabase.createClient('https://voygawbklbnuhgnnvjij.supabase.co','sb_publishable_yUhUOmN_xD7hzUvalP4e-Q_1G6-dyJh');
-      const result=await client.from('products').select('id,name,category,price').eq('is_active',true).order('created_at',{ascending:false}).limit(500);
+      const result=await client.from('products').select('id,name,category,price,description').eq('is_active',true).order('created_at',{ascending:false}).limit(500);
       if(!result.error){items=result.data||[];ready=true}
     }catch(e){console.warn('Search suggestions could not load:',e)}
     loading=false;
   }
-  input.addEventListener('input',async function(){
+  function updateSuggestions(){
     const q=input.value.trim().toLocaleLowerCase();
-    if(q.length<2){close();return}
-    await load();
-    const matches=items.filter(p=>((p.name||'')+' '+(p.category||'')).toLocaleLowerCase().includes(q)).slice(0,7);
+    if(!q){close();return}
+    if(!ready){load().then(()=>{if(input.value.trim().toLocaleLowerCase()===q)updateSuggestions()});return}
+    const matches=items.map(p=>({p,score:scoreProduct(p,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||String(a.p.name||'').localeCompare(String(b.p.name||''))).slice(0,8).map(x=>x.p);
     show(matches);
-  });
-  input.addEventListener('focus',()=>{if(input.value.trim().length>=2)input.dispatchEvent(new Event('input'))});
+  }
+  input.addEventListener('input',updateSuggestions);
+  input.addEventListener('focus',()=>{if(input.value.trim())updateSuggestions()});
   input.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   document.addEventListener('click',e=>{if(!wrap.contains(e.target))close()});
   form.addEventListener('submit',()=>close());
