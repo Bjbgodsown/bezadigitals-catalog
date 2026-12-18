@@ -185,4 +185,53 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(
   }, true);
 })();
 </script>
-</body></html>
+<script>
+(function(){
+  const form=document.getElementById('searchForm');
+  const input=document.getElementById('search');
+  if(!form||!input||!window.supabase)return;
+  const style=document.createElement('style');
+  style.textContent='.bd-search-wrap{position:relative;flex:1;min-width:0}.bd-search-suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:9999;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 12px 30px #10233b20;max-height:360px;overflow:auto;display:none}.bd-search-suggestions.show{display:block}.bd-search-suggestion{display:block;width:100%;padding:11px 14px;text-align:left;border:0;border-bottom:1px solid #eef1f5;background:#fff;color:#172033;cursor:pointer}.bd-search-suggestion:last-child{border-bottom:0}.bd-search-suggestion:hover,.bd-search-suggestion:focus{background:#f1f6ff;outline:0}.bd-search-suggestion strong{display:block;font-size:14px}.bd-search-suggestion small{display:block;margin-top:3px;color:#64748b;font-size:12px}.bd-search-empty{padding:13px 14px;color:#64748b;font-size:13px}';
+  document.head.appendChild(style);
+  const wrap=document.createElement('div');wrap.className='bd-search-wrap';
+  form.insertBefore(wrap,input);wrap.appendChild(input);
+  const panel=document.createElement('div');panel.className='bd-search-suggestions';panel.setAttribute('role','listbox');panel.setAttribute('aria-label','Product suggestions');wrap.appendChild(panel);
+  let items=[],ready=false,loading=false;
+  function close(){panel.classList.remove('show');panel.innerHTML=''}
+  function show(list){
+    panel.innerHTML='';
+    if(!list.length){panel.innerHTML='<div class="bd-search-empty">No matching products found</div>';panel.classList.add('show');return}
+    list.forEach(p=>{
+      const b=document.createElement('button');b.type='button';b.className='bd-search-suggestion';b.setAttribute('role','option');
+      const name=document.createElement('strong');name.textContent=p.name||'Unnamed product';
+      const meta=document.createElement('small');meta.textContent=(p.category||'Product')+(p.price!=null?' · ₦'+Number(p.price).toLocaleString('en-NG'):'');
+      b.append(name,meta);
+      b.addEventListener('pointerdown',e=>e.preventDefault());
+      b.addEventListener('click',()=>{location.href='product.html?id='+encodeURIComponent(p.id)});
+      panel.appendChild(b);
+    });
+    panel.classList.add('show');
+  }
+  async function load(){
+    if(ready||loading)return;loading=true;
+    try{
+      const client=window.supabase.createClient('https://voygawbklbnuhgnnvjij.supabase.co','sb_publishable_yUhUOmN_xD7hzUvalP4e-Q_1G6-dyJh');
+      const result=await client.from('products').select('id,name,category,price').eq('is_active',true).order('created_at',{ascending:false}).limit(500);
+      if(!result.error){items=result.data||[];ready=true}
+    }catch(e){console.warn('Search suggestions could not load:',e)}
+    loading=false;
+  }
+  input.addEventListener('input',async function(){
+    const q=input.value.trim().toLocaleLowerCase();
+    if(q.length<2){close();return}
+    await load();
+    const matches=items.filter(p=>((p.name||'')+' '+(p.category||'')).toLocaleLowerCase().includes(q)).slice(0,7);
+    show(matches);
+  });
+  input.addEventListener('focus',()=>{if(input.value.trim().length>=2)input.dispatchEvent(new Event('input'))});
+  input.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  document.addEventListener('click',e=>{if(!wrap.contains(e.target))close()});
+  form.addEventListener('submit',()=>close());
+  load();
+})();
+</script></body></html>
