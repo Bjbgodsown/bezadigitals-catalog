@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bjbgodsown.github.io/bezadigitals-catalog/sitemap.xml
