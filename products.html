@@ -120,7 +120,8 @@ const WHATSAPP="2349125803383", DEFAULT_CATS=["Accessories","Electronics","Fashi
 let products=[],category=new URLSearchParams(location.search).get("category")||"All";
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function wa(p){const msg="Hello BEZADIGITALS, I am interested in "+p.name+(p.price?" — ₦"+Number(p.price).toLocaleString("en-NG"):"")+". Please share more details.";window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank")}
-function normCategory(value){return String(value??"").trim().replace(/\\s+/g," ").toLocaleLowerCase()}\nfunction categoryButton(c,cls=""){return '<button class="'+cls+(normCategory(c)===normCategory(category)?" active":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'}
+function normCategory(value){return String(value??"").trim().replace(/\s+/g," ").toLocaleLowerCase()}
+function categoryButton(c,cls=""){return '<button class="'+cls+(normCategory(c)===normCategory(category)?" active":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'}
 function draw(){const cats=["All",...DEFAULT_CATS,...new Set(products.map(p=>p.category).filter(c=>c&&!DEFAULT_CATS.includes(c)))];
 $("categories").innerHTML=cats.map(c=>categoryButton(c,"chip")).join("");
 $("categoryTiles").innerHTML=DEFAULT_CATS.map((c)=>{const p=products.find(x=>normCategory(x.category)===normCategory(c)&&x.image_url);return '<div class="category-tile" data-cat="'+esc(c)+'">'+(p?'<img src="'+esc(p.image_url)+'" alt="">':'<div style="height:82px;display:grid;place-items:center;font-size:27px;color:#1769e0">◇</div>')+'<span>'+esc(c)+'</span></div>'}).join("");
