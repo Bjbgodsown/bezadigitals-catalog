@@ -200,13 +200,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(
   const input=document.getElementById('search');
   if(!form||!input||!window.supabase)return;
   const style=document.createElement('style');
-  style.textContent='.bd-search-wrap{position:relative;flex:1;min-width:0}.bd-search-suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:9999;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 12px 30px #10233b20;max-height:360px;overflow:auto;display:none}.bd-search-suggestions.show{display:block}.bd-search-suggestion{display:block;width:100%;padding:11px 14px;text-align:left;border:0;border-bottom:1px solid #eef1f5;background:#fff;color:#172033;cursor:pointer}.bd-search-suggestion:last-child{border-bottom:0}.bd-search-suggestion:hover,.bd-search-suggestion:focus{background:#f1f6ff;outline:0}.bd-search-suggestion strong{display:block;font-size:14px}.bd-search-suggestion small{display:block;margin-top:3px;color:#64748b;font-size:12px}.bd-search-empty{padding:13px 14px;color:#64748b;font-size:13px}';
+  style.textContent='.bd-search-wrap{position:relative;flex:1;min-width:0}.bd-search-suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:9999;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 12px 30px #10233b20;max-height:360px;overflow:auto;display:none}.bd-search-suggestions.show{display:block}.bd-search-suggestion{display:block;width:100%;padding:11px 14px;text-align:left;border:0;border-bottom:1px solid #eef1f5;background:#fff;color:#172033;cursor:pointer}.bd-search-suggestion:last-child{border-bottom:0}.bd-search-suggestion:hover,.bd-search-suggestion:focus{background:#f1f6ff;outline:0}.bd-search-suggestion strong{display:block;font-size:14px}.bd-search-suggestion small{display:block;margin-top:3px;color:#64748b;font-size:12px}.bd-search-empty{padding:13px 14px;color:#64748b;font-size:13px}.bd-search-wrap>input{padding-right:44px!important}.bd-search-clear{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:#eef2f7;color:#334155;font-size:20px;line-height:1;display:none;align-items:center;justify-content:center;z-index:2;cursor:pointer}.bd-search-clear.show{display:flex}.bd-search-suggestion{min-height:54px;padding:12px 14px}@media(max-width:620px){.bd-search-suggestions{max-height:55vh}.bd-search-suggestion{min-height:60px;padding:14px 15px}.bd-search-suggestion strong{font-size:15px}.bd-search-suggestion small{font-size:13px}}';
   document.head.appendChild(style);
   const wrap=document.createElement('div');wrap.className='bd-search-wrap';
   form.insertBefore(wrap,input);wrap.appendChild(input);
-  const panel=document.createElement('div');panel.className='bd-search-suggestions';panel.setAttribute('role','listbox');panel.setAttribute('aria-label','Product suggestions');wrap.appendChild(panel);
+  const clear=document.createElement('button');clear.type='button';clear.className='bd-search-clear';clear.setAttribute('aria-label','Clear search');clear.textContent='×';wrap.appendChild(clear);\n  const panel=document.createElement('div');panel.className='bd-search-suggestions';panel.setAttribute('role','listbox');panel.setAttribute('aria-label','Product suggestions');wrap.appendChild(panel);
   let items=[],ready=false,loading=false;
-  function close(){panel.classList.remove('show');panel.innerHTML=''}
+  function close(){panel.classList.remove('show');panel.innerHTML=''}\n  function syncClear(){clear.classList.toggle('show',input.value.length>0)}\n  clear.addEventListener('click',()=>{input.value='';syncClear();close();const hero=document.getElementById('home');if(hero)hero.style.display='';input.focus();input.dispatchEvent(new Event('input',{bubbles:true}))});
   function scoreProduct(p,q){
     const name=String(p.name||'').toLocaleLowerCase();
     const category=String(p.category||'').toLocaleLowerCase();
@@ -258,7 +258,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(
     const matches=items.map(p=>({p,score:scoreProduct(p,q)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||String(a.p.name||'').localeCompare(String(b.p.name||''))).slice(0,8).map(x=>x.p);
     show(matches);
   }
-  input.addEventListener('input',updateSuggestions);
+  input.addEventListener('input',()=>{syncClear();updateSuggestions()});\n  syncClear();
   input.addEventListener('focus',()=>{if(input.value.trim())updateSuggestions()});
   input.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   document.addEventListener('click',e=>{if(!wrap.contains(e.target))close()});
