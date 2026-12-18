@@ -164,11 +164,11 @@ function showBanner(index){
  const hero=$("home");if(!bannerItems.length)return;
  bannerIndex=(index+bannerItems.length)%bannerItems.length;
  const item=bannerItems[bannerIndex];hero.innerHTML="";
- hero.style.cssText="position:relative;padding:0;margin:20px auto 0;width:92%;max-width:1400px;background:#fff;border-radius:8px;overflow:hidden";
+ hero.style.cssText="position:relative;padding:0;margin:16px 0 0;width:100vw;max-width:none;margin-left:calc(50% - 50vw);height:clamp(170px,25vw,340px);background:#fff;border-radius:0;overflow:hidden";
  const media=item.media_type==="video"?document.createElement("video"):document.createElement("img");
  media.src=item.media_url;media.alt="BEZADIGITALS homepage banner";if(media.tagName==="IMG"){media.loading="eager";media.decoding="async";}
  if(item.media_type==="video"){media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;media.controls=false}
- media.style.cssText="display:block;width:100%;height:auto;max-height:460px;object-fit:contain;margin:auto";
+ media.style.cssText="display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;margin:auto";
  hero.appendChild(media);
  if(bannerItems.length>1){
   const prev=document.createElement("button"),next=document.createElement("button"),dots=document.createElement("div");
