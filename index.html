@@ -126,24 +126,34 @@ let q=$("search").value.toLowerCase(),list=products.filter(p=>(category==="All"|
 if($("sort").value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));if($("sort").value==="price")list.sort((a,b)=>Number(a.price)-Number(b.price));
 $("count").textContent=list.length+" product"+(list.length===1?"":"s");
 $("grid").innerHTML=list.length?list.map(p=>'<article class="card"><div class="photo">'+(p.image_url?'<img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':'')+'</div><div class="body"><div class="tag">'+esc(p.category)+'</div><h3>'+esc(p.name)+'</h3><div class="price">₦'+Number(p.price||0).toLocaleString("en-NG")+'</div><div class="actions"><button data-view="'+p.id+'">View details</button><button class="enquire" data-wa="'+p.id+'">Enquire</button></div></div></article>').join(""):'<div class="empty">No products found. Please check back soon.</div>'}
-async function loadHomepageBanner(){
- const {data,error}=await db.from("site_settings").select("media_url,media_type").eq("setting_key","homepage_banner").maybeSingle();
- if(error){console.warn("Homepage banner could not load:",error.message);return}
- if(!data||!data.media_url)return;
- const hero=$("home");
- hero.innerHTML="";
- hero.style.cssText="padding:0;margin:20px auto 0;width:92%;max-width:1400px;background:#fff;border-radius:6px;overflow:hidden";
- if(data.media_type==="video"){
-  const media=document.createElement("video");
-  media.src=data.media_url;media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;
-  media.style.cssText="display:block;width:100%;height:auto;max-height:none;object-fit:contain";
-  hero.appendChild(media);
- }else{
-  const media=document.createElement("img");
-  media.src=data.media_url;media.alt="BEZADIGITALS homepage banner";
-  media.style.cssText="display:block;width:100%;height:auto;max-height:none;object-fit:contain";
-  hero.appendChild(media);
+let bannerItems=[],bannerIndex=0,bannerTimer=null;
+function showBanner(index){
+ const hero=$("home");if(!bannerItems.length)return;
+ bannerIndex=(index+bannerItems.length)%bannerItems.length;
+ const item=bannerItems[bannerIndex];hero.innerHTML="";
+ hero.style.cssText="position:relative;padding:0;margin:20px auto 0;width:92%;max-width:1400px;background:#fff;border-radius:8px;overflow:hidden";
+ const media=item.media_type==="video"?document.createElement("video"):document.createElement("img");
+ media.src=item.media_url;media.alt="BEZADIGITALS homepage banner";
+ if(item.media_type==="video"){media.autoplay=true;media.muted=true;media.loop=true;media.playsInline=true;media.controls=false}
+ media.style.cssText="display:block;width:100%;height:auto;max-height:460px;object-fit:contain;margin:auto";
+ hero.appendChild(media);
+ if(bannerItems.length>1){
+  const prev=document.createElement("button"),next=document.createElement("button"),dots=document.createElement("div");
+  [prev,next].forEach(b=>{b.type="button";b.style.cssText="position:absolute;top:50%;transform:translateY(-50%);border:0;border-radius:50%;width:42px;height:42px;background:#071326cc;color:#fff;font-size:25px;cursor:pointer;z-index:2"});
+  prev.textContent="‹";prev.style.left="14px";next.textContent="›";next.style.right="14px";
+  prev.setAttribute("aria-label","Previous banner");next.setAttribute("aria-label","Next banner");
+  prev.onclick=()=>{showBanner(bannerIndex-1);restartBannerTimer()};next.onclick=()=>{showBanner(bannerIndex+1);restartBannerTimer()};
+  dots.style.cssText="position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2";
+  bannerItems.forEach((_,i)=>{const dot=document.createElement("button");dot.type="button";dot.setAttribute("aria-label","Show banner "+(i+1));dot.style.cssText="width:9px;height:9px;padding:0;border:0;border-radius:50%;background:"+(i===bannerIndex?"#1769e0":"#ffffffcc")+";box-shadow:0 1px 4px #0005;cursor:pointer";dot.onclick=()=>{showBanner(i);restartBannerTimer()};dots.appendChild(dot)});
+  hero.append(prev,next,dots);
  }
+}
+function restartBannerTimer(){if(bannerTimer)clearInterval(bannerTimer);if(bannerItems.length>1)bannerTimer=setInterval(()=>showBanner(bannerIndex+1),5000)}
+async function loadHomepageBanner(){
+ const {data,error}=await db.from("site_settings").select("setting_key,media_url,media_type").like("setting_key","homepage_banner%");
+ if(error){console.warn("Homepage banners could not load:",error.message);return}
+ bannerItems=(data||[]).filter(x=>x.media_url).sort((x,y)=>x.setting_key==="homepage_banner"?-1:y.setting_key==="homepage_banner"?1:x.setting_key.localeCompare(y.setting_key));
+ if(bannerItems.length){showBanner(0);restartBannerTimer()}
 }
 async function load(){products=[];draw();await loadHomepageBanner();const {data,error}=await db.from("products").select("id,name,description,price,category,image_url,created_at,media_type").eq("is_active",true).order("created_at",{ascending:false});if(error){$("grid").innerHTML='<div class="empty">The catalogue could not load right now. Please refresh the page.</div>';$("count").textContent="";console.error(error);return}products=data||[];draw()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){category=b.dataset.cat;if(b.closest(".sidecats")&&document.body.dataset.page==="home"){location.href="products.html?category="+encodeURIComponent(category);return}draw();if(b.closest(".sidecats"))$("products").scrollIntoView({behavior:"smooth"})}});$("grid").addEventListener("click",e=>{const v=e.target.closest("[data-view]"),w=e.target.closest("[data-wa]");if(w){const p=products.find(x=>x.id===w.dataset.wa);if(p)wa(p)}if(v){const p=products.find(x=>x.id===v.dataset.view);if(!p)return;$("detailName").textContent=p.name;$("detailBody").innerHTML=(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':'')+'<p class="tag">'+esc(p.category)+'</p><p>'+esc(p.description||"Contact us for more information.")+'</p><h3>₦'+Number(p.price||0).toLocaleString("en-NG")+'</h3><button class="primary" id="detailWa">Enquire on WhatsApp</button>';$("detail").classList.add("show");$("detailWa").onclick=()=>wa(p)}});$("search").oninput=draw;$("sort").onchange=draw;$("searchForm").onsubmit=e=>{e.preventDefault();$("products").scrollIntoView({behavior:"smooth"})};$("close").onclick=()=>$("detail").classList.remove("show");$("detail").onclick=e=>{if(e.target.id==="detail")$("detail").classList.remove("show")};$("year").textContent=new Date().getFullYear();load();
