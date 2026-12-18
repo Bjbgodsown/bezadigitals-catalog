@@ -1,18 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://bjbgodsown.github.io/bezadigitals-catalog/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://bjbgodsown.github.io/bezadigitals-catalog/products.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://bjbgodsown.github.io/bezadigitals-catalog/categories.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url><loc>https://bjbgodsown.github.io/bezadigitals-catalog/</loc></url>
+  <url><loc>https://bjbgodsown.github.io/bezadigitals-catalog/products.html</loc></url>
+  <url><loc>https://bjbgodsown.github.io/bezadigitals-catalog/categories.html</loc></url>
+  <url><loc>https://bjbgodsown.github.io/bezadigitals-catalog/product.html?id=823ee207-0524-46ac-b187-dcdc41a57a99</loc></url>
+  <url><loc>https://bjbgodsown.github.io/bezadigitals-catalog/product.html?id=a1bedc2f-24b5-4e9e-ac47-5dfb2282d28e</loc></url>
+  <url><loc>https://bjbgodsown.github.io/bezadigitals-catalog/product.html?id=32082d49-0e87-458a-82ec-d84ff6137f4d</loc></url>
 </urlset>
